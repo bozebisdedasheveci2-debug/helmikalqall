@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Hel… My Heart Says Only You ♡</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&family=Sacramento&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  background: radial-gradient(circle at top, #fff0f7, #ffe1f0, #ffd6ea);
+  font-family:'Poppins',sans-serif;
+  color:#ff4f9a;
+  cursor:none;
+}
+
+/* Cursor */
+.cursor-heart{
+  position:fixed;
+  pointer-events:none;
+  font-size:1.4rem;
+  transform:translate(-50%,-50%);
+  z-index:9999;
+}
+
+/* Cursor trail */
+.trail-heart{
+  position:fixed;
+  pointer-events:none;
+  font-size:1rem;
+  opacity:.9;
+  animation:trail 1.6s forwards;
+}
+@keyframes trail{
+  to{transform:translateY(-30px) scale(0);opacity:0;}
+}
+
+/* Floating hearts */
+.hearts{position:fixed;inset:0;pointer-events:none;z-index:1;}
+.heart{
+  position:absolute;
+  font-size:2rem;
+  opacity:.8;
+  animation:float 14s linear infinite;
+}
+@keyframes float{
+  0%{transform:translateY(110vh) scale(.6);opacity:0;}
+  20%{opacity:1;}
+  100%{transform:translateY(-20vh) scale(1.2);opacity:0;}
+}
+
+/* Container */
+.container{
+  position:relative;
+  z-index:5;
+  max-width:900px;
+  margin:auto;
+  padding:120px 20px 200px;
+  text-align:center;
+}
+
+/* Reveal */
+.reveal{
+  opacity:0;
+  transform:translateY(25px);
+  transition:all 1.4s ease;
+}
+.reveal.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* Texts */
+h1{
+  font-family:'Sacramento',cursive;
+  font-size:clamp(4rem,12vw,9rem);
+  color:#ff3f8f;
+  margin-bottom:30px;
+}
+.main-text{
+  font-size:clamp(1.8rem,6vw,3.2rem);
+  margin-bottom:30px;
+}
+.message{
+  font-size:clamp(1.2rem,4.5vw,1.9rem);
+  line-height:1.7;
+  color:#c71585;
+  margin-bottom:40px;
+}
+.name{
+  font-family:'Sacramento',cursive;
+  font-size:clamp(3rem,9vw,6rem);
+  color:#ff1493;
+  margin-bottom:20px;
+}
+.panda{
+  font-size:4.5rem;
+  margin-bottom:40px;
+  animation:bounce 2.2s infinite;
+}
+@keyframes bounce{
+  50%{transform:translateY(-18px);}
+}
+
+/* Surprise button */
+.surprise-btn{
+  padding:16px 40px;
+  font-size:1.3rem;
+  border:none;
+  border-radius:999px;
+  background:linear-gradient(135deg,#ff4f9a,#ff85c1);
+  color:white;
+  cursor:pointer;
+  box-shadow:0 0 30px rgba(255,79,154,.5);
+  animation:pulse 2s infinite;
+  display:none;
+}
+@keyframes pulse{
+  50%{transform:scale(1.08);}
+}
+
+/* Popup */
+.popup{
+  position:fixed;
+  inset:0;
+  background:rgba(255,192,221,.45);
+  backdrop-filter:blur(8px);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:99999;
+}
+.popup-box{
+  background:#fff0f7;
+  padding:35px;
+  border-radius:25px;
+  text-align:center;
+  max-width:90%;
+  box-shadow:0 0 50px rgba(255,79,154,.4);
+  animation:pop .6s ease;
+}
+@keyframes pop{
+  from{transform:scale(.7);opacity:0;}
+}
+.popup-box h2{
+  font-family:'Sacramento',cursive;
+  font-size:3rem;
+  color:#ff1493;
+}
+.popup-box p{
+  font-size:1.4rem;
+  margin-top:1rem;
+  color:#c71585;
+}
+.close{
+  margin-top:1.5rem;
+  cursor:pointer;
+  color:#ff4f9a;
+}
+
+/* 🎵 Music Player */
+.music-player{
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  width:min(90%,420px);
+  background:rgba(255,255,255,.35);
+  backdrop-filter:blur(12px);
+  border-radius:20px;
+  padding:14px 18px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  box-shadow:0 0 25px rgba(255,79,154,.35);
+  z-index:9999;
+}
+
+.music-info{flex:1;}
+.music-title{
+  font-size:.95rem;
+  font-weight:500;
+}
+.music-progress{
+  width:100%;
+  height:6px;
+  background:rgba(255,255,255,.5);
+  border-radius:99px;
+  overflow:hidden;
+  margin-top:6px;
+}
+.music-progress-bar{
+  height:100%;
+  width:0%;
+  background:#ff4f9a;
+}
+
+.music-btn{
+  border:none;
+  background:#ff4f9a;
+  color:white;
+  font-size:1.1rem;
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="cursor-heart" id="cursor">💗</div>
+<div class="hearts" id="heartsContainer"></div>
+
+<div class="container">
+  <h1 class="reveal">HEL…</h1>
+  <div class="main-text reveal">HEL MIYVARXAR ♡ DZAAN DZAAN ♡</div>
+
+  <div class="message reveal">
+    ♡ მინდა იცოდე რომ ძალიან მიყვარხარ და ძაან მნიშვნელოვანი ხარ ჩემთვის ♡<br>
+    ♡ არშემიძლია მე სიყვარული აგიხსნა უბრალოდ სიტყვებით და როდესაც შევხვდებით გპირდები განახებ რამდენად მიყვარხარ ♡<br><br>
+    ♡ შენ ხარ ჩემი სიცოცხლე ♡,<br>
+    ♡ ჩემი პატარახარ <b>ჩემო ლამაზო</b> ♡<br><br>
+    ♡ ძაან მიყვარხარ გვერო ♡
+  </div>
+
+  <div class="name reveal">I LOVE YOU HEL</div>
+  <div class="panda reveal">🐼</div>
+
+  <button class="surprise-btn" id="surpriseBtn">💝 Click for Surprise 💝</button>
+</div>
+
+<div class="popup" id="popup">
+  <div class="popup-box">
+    <h2>HEL BABY ♡</h2>
+    <p>მაინცა გიხმარ ჩემო პატარავ<br>რაც არ უნდა მოხდეს 💗</p>
+    <div class="close" onclick="closePopup()">დახურვა ✖</div>
+  </div>
+</div>
+
+<!-- 🎵 Music Player -->
+<div class="music-player">
+  <div class="music-info">
+    <div class="music-title">Lovers Rock – TV Girl</div>
+    <div class="music-progress">
+      <div class="music-progress-bar" id="progressBar"></div>
+    </div>
+  </div>
+  <button class="music-btn" id="playPause">▶</button>
+</div>
+
+<audio id="audio">
+  <!-- ADD YOUR FILE -->
+  <source src="lovers-rock.mp3.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* Cursor */
+const cursor=document.getElementById("cursor");
+document.addEventListener("mousemove",e=>{
+  cursor.style.left=e.clientX+"px";
+  cursor.style.top=e.clientY+"px";
+  const t=document.createElement("div");
+  t.className="trail-heart";
+  t.textContent=["💗","💕","💖","♡"][Math.floor(Math.random()*4)];
+  t.style.left=e.clientX+"px";
+  t.style.top=e.clientY+"px";
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(),1600);
+});
+
+/* Floating hearts */
+function createHeart(){
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML=["♡","💗","💖","💕","🌸","✿"][Math.floor(Math.random()*6)];
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(Math.random()*6+10)+"s";
+  heartsContainer.appendChild(h);
+  setTimeout(()=>h.remove(),16000);
+}
+setInterval(createHeart,350);
+
+/* Reveal */
+const items=document.querySelectorAll(".reveal");
+items.forEach((el,i)=>setTimeout(()=>el.classList.add("show"),i*1400));
+setTimeout(()=>surpriseBtn.style.display="inline-block",items.length*1400+500);
+
+/* Popup + Music */
+const popup=document.getElementById("popup");
+const surpriseBtn=document.getElementById("surpriseBtn");
+const audio=document.getElementById("audio");
+const playPause=document.getElementById("playPause");
+const progressBar=document.getElementById("progressBar");
+
+surpriseBtn.onclick=()=>{
+  popup.style.display="flex";
+  audio.play();
+  playPause.textContent="❚❚";
+};
+
+function closePopup(){popup.style.display="none";}
+
+playPause.onclick=()=>{
+  if(audio.paused){
+    audio.play();
+    playPause.textContent="❚❚";
+  }else{
+    audio.pause();
+    playPause.textContent="▶";
+  }
+};
+
+audio.ontimeupdate=()=>{
+  progressBar.style.width=(audio.currentTime/audio.duration*100)+"%";
+};
+</script>
+
+</body>
+</html>
